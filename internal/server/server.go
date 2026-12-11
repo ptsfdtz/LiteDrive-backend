@@ -12,7 +12,10 @@ import (
 )
 
 func Run() error {
-	cfg := config.LoadFromEnv()
+	cfg, err := config.LoadFromEnv()
+	if err != nil {
+		return err
+	}
 
 	// Set Gin mode
 	gin.SetMode(cfg.GinMode)
@@ -22,8 +25,8 @@ func Run() error {
 	r.Use(requestLogger())
 	r.Use(cors())
 
-	// Register routes (router internally loads DB & auth)
-	router.Register(r)
+	// Register routes with the validated configuration.
+	router.Register(r, cfg)
 
 	srv := &http.Server{
 		Addr:              cfg.HTTPAddr,

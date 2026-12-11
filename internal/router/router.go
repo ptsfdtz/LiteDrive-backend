@@ -16,7 +16,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func Register(r *gin.Engine) {
+func Register(r *gin.Engine, cfg *config.Config) {
 	// Health check & root
 	r.GET("/health", handler.Health)
 	r.GET("/", handler.Root)
@@ -27,7 +27,6 @@ func Register(r *gin.Engine) {
 	r.StaticFile("/docs/openapi.yaml", "api/openapi.yaml")
 
 	// Init DB & migrate
-	cfg := config.LoadFromEnv()
 	db, err := database.Init(cfg)
 	if err == nil {
 		_ = db.AutoMigrate(&model.User{}, &model.File{})
