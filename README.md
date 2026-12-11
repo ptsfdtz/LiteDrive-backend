@@ -70,6 +70,9 @@ online-disk-server/
 
 ## 部署建议
 
+- 启动前请设置唯一的 `JWT_SECRET`（例如用 `openssl rand -hex 32` 生成），不要提交实际密钥。空值或旧示例值会导致服务拒绝启动。
+- 已部署的实例若曾使用旧示例值，请在升级前替换密钥；更换后，旧登录令牌失效，用户需重新登录。
+
 - 容器化：提供 `docker/Dockerfile` 与 `docker-compose.yaml`（可选）。
 - 生产环境：
   - Gin 运行在 `release` 模式，前置 Nginx/Traefik 反代与 HTTPS。
